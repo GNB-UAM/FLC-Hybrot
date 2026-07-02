@@ -29,7 +29,7 @@ int daq_open_device (void ** device) {
 
 	if (READ_FROM_FILE == 1) {
 		//f = fopen("data/2026y_6m_22d/17h_11m_27s.txt", "r");
-        f = fopen("recordings/experiment1_lppd_signal.txt", "r");
+        f = fopen("data/2026y_6m_25d/20h_10m_33s.txt", "r");
 
         if (!f)
         {
@@ -178,7 +178,7 @@ int read_single_data_file (int * channels, int n_channels, double ** ret) {
 	// Read file data into buffer
 	char buf[999];
 	fgets(buf, sizeof(char) * 200, f);
-	printf("%s\n", buf);
+	// printf("%s\n", buf);
 
 	int k = 0;
 	char * elemento;
