@@ -4,6 +4,7 @@ using namespace LibSerial;
 
 #define TEMPORAL_FACTOR 1
 #define MIN_PERIOD 500
+// Oscilation limit in the servo
 #define MAX_AMPLITUDE 40
 #define MIN_AMPLITUDE 6
 
