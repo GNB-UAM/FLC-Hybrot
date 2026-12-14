@@ -2,12 +2,13 @@
 
 using namespace LibSerial;
 
-#define VFACTOR 10 //10  /Conversion from DAQ value to mV
 #define TEMPORAL_FACTOR 1
 #define MIN_PERIOD 500
+// Oscilation limit in the servo
 #define MAX_AMPLITUDE 40
 #define MIN_AMPLITUDE 6
 
+// TODO change to input parameters and save
 #define USE_INTERVAL 0// 0 = LPPD interval; 1 = PD burst
 
 #define NORM_MIN 250//50 burst values//250.0 interval values// 994.8 old values
@@ -349,9 +350,9 @@ void write_to_file_invariant (Params * params, int duration, char * filename) {
 	fprintf(f, "Time Current Inv_PD_V INV_LP_V INV_PD_EVENT INV_PD_END_EVENT INV_LP_EVENT INV_LP_END_EVENT INV_LP_PERIOD_ALL INV_SECOND_ALL);\n");
 
 	fprintf(f,
-	    "VFACTOR:%d TEMPORAL_FACTOR:%d MIN_PERIOD:%d MAX_AMPLITUDE:%d MIN_AMPLITUDE:%d "
+	    "TEMPORAL_FACTOR:%d MIN_PERIOD:%d MAX_AMPLITUDE:%d MIN_AMPLITUDE:%d "
 	    "USE_INTERVAL:%d NORM_MIN:%d NORM_MAX:%d SLOPE:%f\n",
-	    VFACTOR, TEMPORAL_FACTOR, MIN_PERIOD, MAX_AMPLITUDE, MIN_AMPLITUDE,
+	    TEMPORAL_FACTOR, MIN_PERIOD, MAX_AMPLITUDE, MIN_AMPLITUDE,
 	    USE_INTERVAL, NORM_MIN, NORM_MAX, SLOPE);
 
 	for (i = 0; i < duration; i++) {
