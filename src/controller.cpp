@@ -5,8 +5,10 @@
 using namespace LibSerial;
 
 #define MAX_LIGHT 60 //55
+
 #define CURRENT_RAMP_TEST 1 //0 for normal exp and 1 for current ramp test
-#define RAMP_TEST_DURATION 10
+#define TOTAL_RAMP_TEST_DURATION 60 // 60
+#define RAMP_DURATION 50 // 1 for step, 50 for ramp (for 60 total, this is 5s stable at start and end)
 #define MAX_TEST_CURRENT -0.5
 
 struct option main_opts[] = {
@@ -112,7 +114,7 @@ int main (int argc, char *argv[]) {
 	int freq = 10000;
 	int period;
 	int duration = 120;
-	int observation_time = 1;//10;
+	int observation_time = 10;
 	double max_current = 0.0;
 	double th_lo_per_lp = 0.1;
 	double th_up_per_lp = 0.7;
@@ -195,7 +197,7 @@ int main (int argc, char *argv[]) {
 		}
 	}
 
-	if(CURRENT_RAMP_TEST) duration = RAMP_TEST_DURATION+5;
+	if(CURRENT_RAMP_TEST) duration = TOTAL_RAMP_TEST_DURATION;
 	// Convert from seconds to points
 	duration = duration * freq;
 	pulse_duration = pulse_duration * freq;
@@ -420,9 +422,11 @@ int main (int argc, char *argv[]) {
 			}
 
 			if(CURRENT_RAMP_TEST) {
-				target_current = MAX_TEST_CURRENT;
-				current_factor =  1./RAMP_TEST_DURATION;
-				if(i / freq < 5) target_current = 0.0; // wait 5 seconds
+				target_current = 0.0;
+				if(i > (TOTAL_RAMP_TEST_DURATION-RAMP_DURATION)*freq/2) { // Wait some seconds
+					target_current = MAX_TEST_CURRENT;
+					current_factor = 1./RAMP_DURATION;
+				}
 			}
 
 
