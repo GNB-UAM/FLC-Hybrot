@@ -5,6 +5,9 @@
 using namespace LibSerial;
 
 #define MAX_LIGHT 60 //55
+#define CURRENT_RAMP_TEST 1 //0 for normal exp and 1 for current ramp test
+#define RAMP_TEST_DURATION 10
+#define MAX_TEST_CURRENT -0.5
 
 struct option main_opts[] = {
 	{"experiment_type", required_argument, NULL, 'E'},
@@ -109,7 +112,7 @@ int main (int argc, char *argv[]) {
 	int freq = 10000;
 	int period;
 	int duration = 120;
-	int observation_time = 10;
+	int observation_time = 1;//10;
 	double max_current = 0.0;
 	double th_lo_per_lp = 0.1;
 	double th_up_per_lp = 0.7;
@@ -192,6 +195,7 @@ int main (int argc, char *argv[]) {
 		}
 	}
 
+	if(CURRENT_RAMP_TEST) duration = RAMP_TEST_DURATION+5;
 	// Convert from seconds to points
 	duration = duration * freq;
 	pulse_duration = pulse_duration * freq;
@@ -407,12 +411,18 @@ int main (int argc, char *argv[]) {
 
 
         /* Stimulation */
-		if (light_gain <= 0){
+		if (light_gain <= 0 or CURRENT_RAMP_TEST){
 			if (light_value < light_threshold) {
 				// printf("light_value and light threshold: %d %d\n",light_value,light_threshold );
 				target_current = max_current;
 			} else {
 				target_current = 0.0;
+			}
+
+			if(CURRENT_RAMP_TEST) {
+				target_current = MAX_TEST_CURRENT;
+				current_factor =  1./RAMP_TEST_DURATION;
+				if(i / freq < 5) target_current = 0.0; // wait 5 seconds
 			}
 
 

@@ -45,7 +45,7 @@ def plot_single(filename):
 def plot_invariant(filename, th_lo_per, th_up_per, th_lo_per_lp=None, th_up_per_pd=None):
 	start = 0
 	end = -1
-	dataset = pd.read_csv(filename, delimiter=' ', header=3)
+	dataset = pd.read_csv(filename, delimiter=' ', header=4)
 	data = dataset.values
 	t = np.array([x / 1000000 for x in data[start:end,0]]) # s
 	c = data[start:end,1]
