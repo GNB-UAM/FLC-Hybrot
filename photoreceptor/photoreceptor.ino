@@ -15,7 +15,7 @@ int flag = 0;
 String str1 = "";
 String str2 = "";
 
-float ajuste_direccion = 0.9; // ESTO CALIBRA LA DIRECCIÓN
+float ajuste_direccion = 1.0; // ESTO CALIBRA LA DIRECCIÓN. 0.9 para que vaya hacia la derecha
 int A_aux;
 
 void setup() {

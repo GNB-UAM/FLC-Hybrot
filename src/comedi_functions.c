@@ -29,7 +29,8 @@ int daq_open_device (void ** device) {
 
 	if (READ_FROM_FILE == 1) {
 		//f = fopen("data/2026y_6m_22d/17h_11m_27s.txt", "r");
-        f = fopen("data/2026y_6m_25d/20h_10m_33s.txt", "r");
+        //f = fopen("data/2026y_6m_25d/20h_10m_33s.txt", "r");
+        f = fopen("data/2026y_7m_7d/16h_24m_54s.txt", "r");
 
         if (!f)
         {

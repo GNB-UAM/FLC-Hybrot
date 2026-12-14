@@ -4,7 +4,7 @@
 
 using namespace LibSerial;
 
-#define MAX_LIGHT 50
+#define MAX_LIGHT 60 //55
 
 struct option main_opts[] = {
 	{"experiment_type", required_argument, NULL, 'E'},
@@ -45,7 +45,7 @@ void do_print_usage ()
 	printf("\t\t -O, --output_factor: output factor\n");
 	printf("\t\t -F, --current_factor: current factor\n");
 	printf("\t\t -l, --light_threshold: light threshold\n");
-	printf("\t\t -g, --light_gain: light gain\n");
+	printf("\t\t -g, --light_gain: light gain, 0 or less is digital, greater than 0 is the actual value for analog\n");
 	printf("\t\t -h, --help: print this help\n");
 }
 
@@ -127,7 +127,7 @@ int main (int argc, char *argv[]) {
 	double target_current = 0.0;
 
 	int light_threshold = 20; // parameter for photodiode 
-	double light_gain = -1; // light gain factor for direct conversion to current
+	double light_gain = 0; // light gain factor for direct conversion to current
 
 	int light_value;
 	int ret;
@@ -330,14 +330,25 @@ int main (int argc, char *argv[]) {
 
         /* Update min and max in the temporal window */
         update_min_max_window_first(params, input_values);
+
+
 	}
 
 	printf("End calibration\n");
 
 
+
 	/* Update amplitude parameters */
 	update_amplitude(params);
 
+	// Volver a empezar a leer el fichero para poder reutilizar los 10 primeros segundos del registro como calibracion
+	// Descomentar si se usa READ_FROM_FILE=1
+
+    /*if (daq_open_device((void**) &dsc) != OK) {
+        fprintf(stderr, "RT_THREAD: error opening device.\n");
+
+        return ERR;
+    }*/
 
 	/****************************************************
     Interaction
@@ -396,7 +407,7 @@ int main (int argc, char *argv[]) {
 
 
         /* Stimulation */
-		if (light_gain < 0){
+		if (light_gain <= 0){
 			if (light_value < light_threshold) {
 				// printf("light_value and light threshold: %d %d\n",light_value,light_threshold );
 				target_current = max_current;
@@ -409,8 +420,12 @@ int main (int argc, char *argv[]) {
 
 		} else 
 		{
-			target_current = (MAX_LIGHT - light_value) / light_gain; // 1000
+			//if(light_value > MAX_LIGHT)
+			//	light_value = MAX_LIGHT;
+			target_current = target_current*0.99 + 0.01*(1-(float)(light_value)/MAX_LIGHT) / light_gain; // 100
 			output_values[0] = -target_current; //WARNING: CURRENT IS ALWAYS NEGATIVE
+			printf("Light value %d norm %f target current%f\n",
+					light_value,(float)(light_value/MAX_LIGHT),  target_current );
 		}
 
 

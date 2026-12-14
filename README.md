@@ -63,7 +63,7 @@ Then follow this steps:
 
   2. Run the controller command with sudo, you can include a safety make in case you do any changes in the code before running:
     
-     make; sudo ./controller -i 4,2 -o 0 -p /dev/rfcomm0 -l 20 -F 1 -c -0.3 -L 0.3 -U 0.7 -t 90
+     make; sudo ./controller --input_channels 5,2 -o 1 --serial_port /dev/rfcomm5 --photodiode_threshold 20 --current -0.3 --lower_threshold_pd 0.3 --upper_threshold_pd 0.7 --upper_threshold_lp 0.7 --lower_threshold_lp 0.4 --light_gain -1 --time 90
 
 
 Note: you can see a description of the parameters by runnning:
