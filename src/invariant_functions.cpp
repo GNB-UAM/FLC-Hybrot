@@ -256,8 +256,8 @@ void burst_detection_invariant (Params * params, double * input_values, int i) {
 					double norm_var2 = (((data[INV_LPPD_INTERVAL][size_lppd_interval]) - NORM_MIN) / (NORM_MAX-NORM_MIN)) * (MAX_AMPLITUDE - MIN_AMPLITUDE) + MIN_AMPLITUDE;
 					norm_var2 *= TEMPORAL_FACTOR;// OJO QUITAR
 
-					data[NORM_VAR_PERIOD][size_period] = norm_var1;
-					data[NORM_VAR_INTERVAL][size_lppd_interval] = norm_var2;
+					data[NORM_VAR_PERIOD][i] = norm_var1;
+					data[NORM_VAR_INTERVAL][i] = norm_var2;
 
 					sprintf(buf, "%.0f,%.0f", abs(norm_var1), abs(norm_var2));
 					//printf("%f %f %f %d %s\n", data[INV_LPPD_INTERVAL][size_lppd_interval], NORM_MIN, NORM_MAX, MAX_AMPLITUDE, buf);
@@ -276,8 +276,8 @@ void burst_detection_invariant (Params * params, double * input_values, int i) {
 					norm_var2 *= TEMPORAL_FACTOR;
 
 
-					data[NORM_VAR_PERIOD][size_period] = norm_var1;
-					data[NORM_VAR_INTERVAL][size_pd_burst] = norm_var2;
+					data[NORM_VAR_PERIOD][i] = norm_var1;
+					data[NORM_VAR_INTERVAL][i] = norm_var2;
 
 					sprintf(buf, "%.0f,%.0f", abs(norm_var1), abs(norm_var2));
 					if (norm_var1 < MIN_PERIOD || norm_var2 > MAX_AMPLITUDE) {
