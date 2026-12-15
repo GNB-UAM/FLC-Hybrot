@@ -1,6 +1,6 @@
 #include "types.h"
 
-#define N_DATA_VARIABLES 22
+#define N_DATA_VARIABLES 24
 #define N_INV_SIZES 11
 
 #define INV_PD 0
@@ -29,6 +29,9 @@
 #define INV_LP_LAST_PERIOD 19
 #define INV_SECOND_ALL 20
 #define INV_ARRAYS_SIZES 21
+
+#define NORM_VAR_PERIOD 22
+#define NORM_VAR_INTERVAL 23
 
 #define INV_SIZE_TIMES_V_LP 0
 #define INV_SIZE_TIMES_V_PD 1

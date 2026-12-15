@@ -70,6 +70,9 @@ int init_params_invariant (Params ** params, int duration, SerialStream * serial
 	aux_params->data[INV_SECOND_ALL] = (double *) malloc (sizeof(double) * duration);
 	aux_params->data[INV_ARRAYS_SIZES] = (double *) calloc (N_INV_SIZES, sizeof(double));
 
+	aux_params->data[NORM_VAR_PERIOD] = (double *) malloc (sizeof(double) * duration);
+	aux_params->data[NORM_VAR_INTERVAL] = (double *) malloc (sizeof(double) * duration);
+
 	return OK;
 }
 
@@ -253,6 +256,9 @@ void burst_detection_invariant (Params * params, double * input_values, int i) {
 					double norm_var2 = (((data[INV_LPPD_INTERVAL][size_lppd_interval]) - NORM_MIN) / (NORM_MAX-NORM_MIN)) * (MAX_AMPLITUDE - MIN_AMPLITUDE) + MIN_AMPLITUDE;
 					norm_var2 *= TEMPORAL_FACTOR;// OJO QUITAR
 
+					data[NORM_VAR_PERIOD][size_period] = norm_var1;
+					data[NORM_VAR_INTERVAL][size_lppd_interval] = norm_var2;
+
 					sprintf(buf, "%.0f,%.0f", abs(norm_var1), abs(norm_var2));
 					//printf("%f %f %f %d %s\n", data[INV_LPPD_INTERVAL][size_lppd_interval], NORM_MIN, NORM_MAX, MAX_AMPLITUDE, buf);
 					if (norm_var1 < MIN_PERIOD || norm_var2 > MAX_AMPLITUDE) {
@@ -268,6 +274,10 @@ void burst_detection_invariant (Params * params, double * input_values, int i) {
 					double norm_var1 = data[INV_LP_PERIOD_TIMES][size_period] * TEMPORAL_FACTOR;
 					double norm_var2 = (((data[INV_PD_BURST][size_pd_burst]) - NORM_MIN) / (NORM_MAX-NORM_MIN)) * (MAX_AMPLITUDE - MIN_AMPLITUDE) + MIN_AMPLITUDE;
 					norm_var2 *= TEMPORAL_FACTOR;
+
+
+					data[NORM_VAR_PERIOD][size_period] = norm_var1;
+					data[NORM_VAR_INTERVAL][size_pd_burst] = norm_var2;
 
 					sprintf(buf, "%.0f,%.0f", abs(norm_var1), abs(norm_var2));
 					if (norm_var1 < MIN_PERIOD || norm_var2 > MAX_AMPLITUDE) {
@@ -347,7 +357,7 @@ void write_to_file_invariant (Params * params, int duration, char * filename) {
     fprintf(f, "1\nth_lo_per_pd %.2f th_up_per_lp %.2f th_lo_per_lp %.2f th_up_per_pd %.2f \n", params->channels[INV_PD].th_lo_per, params->channels[INV_LP].th_up_per
 																							  , params->channels[INV_LP].th_lo_per, params->channels[INV_PD].th_up_per);
 	
-	fprintf(f, "Time Current Inv_PD_V INV_LP_V INV_PD_EVENT INV_PD_END_EVENT INV_LP_EVENT INV_LP_END_EVENT INV_LP_PERIOD_ALL INV_SECOND_ALL);\n");
+	fprintf(f, "Time Current Inv_PD_V INV_LP_V INV_PD_EVENT INV_PD_END_EVENT INV_LP_EVENT INV_LP_END_EVENT INV_LP_PERIOD_ALL INV_SECOND_ALL NORM_VAR_PERIOD NORM_VAR_INTERVAL);\n");
 
 	fprintf(f,
 	    "TEMPORAL_FACTOR:%d MIN_PERIOD:%d MAX_AMPLITUDE:%d MIN_AMPLITUDE:%d "
@@ -356,7 +366,10 @@ void write_to_file_invariant (Params * params, int duration, char * filename) {
 	    USE_INTERVAL, NORM_MIN, NORM_MAX, SLOPE);
 
 	for (i = 0; i < duration; i++) {
-		fprintf(f, "%.0f %f %f %f %.0f %.0f %.0f %.0f %f %f\n", data[REALTIME][i], data[CURRENT][i], data[INV_PD_V][i], data[INV_LP_V][i], data[INV_PD_EVENT][i], data[INV_PD_END_EVENT][i], data[INV_LP_EVENT][i], data[INV_LP_END_EVENT][i], data[INV_LP_PERIOD_ALL][i], data[INV_SECOND_ALL][i]);
+		fprintf(f, "%.0f %f %f %f %.0f %.0f %.0f %.0f %f %f %f %f\n", data[REALTIME][i], data[CURRENT][i], data[INV_PD_V][i], data[INV_LP_V][i],
+			 data[INV_PD_EVENT][i], data[INV_PD_END_EVENT][i], data[INV_LP_EVENT][i], data[INV_LP_END_EVENT][i],
+			  data[INV_LP_PERIOD_ALL][i], data[INV_SECOND_ALL][i],
+			data[NORM_VAR_PERIOD], data[NORM_VAR_INTERVAL]);
 	}
 
 	fclose(f);
