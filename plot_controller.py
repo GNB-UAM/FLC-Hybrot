@@ -58,6 +58,12 @@ def plot_invariant(filename, th_lo_per, th_up_per, th_lo_per_lp=None, th_up_per_
 	first_interval = [x / 1000 for x in data[start:end,8]]
 	second_interval = [x / 1000 for x in data[start:end,9]]
 
+	norm_val_period = data[start:end,10]
+	norm_val_interval = data[start:end,11]
+
+	print(norm_val_period)
+	print(norm_val_interval)
+
 	#v_pd = [x + 3 for x in v_pd]
 
 	fig = plt.figure(figsize=(12,8))
@@ -80,6 +86,8 @@ def plot_invariant(filename, th_lo_per, th_up_per, th_lo_per_lp=None, th_up_per_
 	else:
 		th_lo = np.min(v_lp) + ((np.max(v_lp)-np.min(v_lp)) * th_lo_per_lp)
 		plt.hlines(th_lo, xmin=t[0], xmax=t[-1], label="th_low", linestyles="dashed", color='navy')
+	plt.plot(t, norm_val_period, label="norm val period",
+         linestyle="--", color="black")
 
 
 	plt.legend()
@@ -103,6 +111,8 @@ def plot_invariant(filename, th_lo_per, th_up_per, th_lo_per_lp=None, th_up_per_
 		th_up = np.min(v_pd) + ((np.max(v_pd)-np.min(v_pd)) * th_up_per_pd)
 		plt.hlines(th_up, xmin=t[0], xmax=t[-1], label="th_up", linestyles="dashed", color='purple')
 	
+	plt.plot(t, norm_val_interval, label="norm val interval",
+         linestyle="--", color="black")
 	plt.legend()
 
 	ax3 = plt.subplot(5, 1, 3, sharex=ax1)
